@@ -13,6 +13,7 @@ from django.views.decorators.http import require_http_methods
 from django.core.paginator import Paginator
 from django.db.models import Q, Count, Avg
 from django.utils import timezone
+from django.conf import settings
 import json
 import logging
 
@@ -531,13 +532,33 @@ def export_analysis(request, analysis_id):
     if format_type == 'json':
         return export_as_json(export_data, analysis.id)
     elif format_type == 'pdf':
-        return export_as_pdf(analysis, export_data)
+        try:
+            return export_as_pdf(analysis, export_data)
+        except ImportError:
+            return JsonResponse({'error': 'PDF export not available. ReportLab library not installed.'}, status=500)
+        except Exception as e:
+            return JsonResponse({'error': f'PDF export failed: {str(e)}'}, status=500)
     elif format_type == 'docx':
-        return export_as_docx(analysis, export_data)
+        try:
+            return export_as_docx(analysis, export_data)
+        except ImportError:
+            return JsonResponse({'error': 'DOCX export not available. python-docx library not installed.'}, status=500)
+        except Exception as e:
+            return JsonResponse({'error': f'DOCX export failed: {str(e)}'}, status=500)
     elif format_type == 'pptx':
-        return export_as_pptx(analysis, export_data)
+        try:
+            return export_as_pptx(analysis, export_data)
+        except ImportError:
+            return JsonResponse({'error': 'PPTX export not available. python-pptx library not installed.'}, status=500)
+        except Exception as e:
+            return JsonResponse({'error': f'PPTX export failed: {str(e)}'}, status=500)
     elif format_type == 'excel' or format_type == 'xlsx':
-        return export_as_excel(analysis, export_data)
+        try:
+            return export_as_excel(analysis, export_data)
+        except ImportError:
+            return JsonResponse({'error': 'Excel export not available. openpyxl library not installed.'}, status=500)
+        except Exception as e:
+            return JsonResponse({'error': f'Excel export failed: {str(e)}'}, status=500)
     elif format_type == 'txt' or format_type == 'text':
         return export_as_txt(analysis, export_data)
     else:
@@ -1247,3 +1268,11 @@ def analyze_image(request):
             return redirect('dashboard')
     
     return redirect('dashboard')
+
+
+def custom_logout(request):
+    """Custom logout view that handles both GET and POST requests."""
+    if request.user.is_authenticated:
+        logout(request)
+        messages.success(request, 'You have been successfully logged out.')
+    return redirect(settings.LOGOUT_REDIRECT_URL or '/')

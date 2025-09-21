@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" fill="#000000"/>
+  <g fill="#ffffff">
+    <!-- Shield shape -->
+    <path d="M16 3L8 6v7c0 5.5 3.84 10.74 9 12 5.16-1.26 9-6.5 9-12V6l-8-3z"/>
+    <!-- Check mark -->
+    <path d="M14 18l-3-3-1.41 1.41L14 21l7-7-1.41-1.41L14 18z" fill="#00ff00"/>
+  </g>
+</svg>

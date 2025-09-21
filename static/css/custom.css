@@ -1,23 +1,31 @@
-/* Custom CSS for Misinformation Detection Platform */
+/* Custom CSS for Misin/* Global Typography and Styles */
+body {
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #ffffff;
+    background-color: #000000;
+}n Detection Platform */
 
 :root {
-    --primary-color: #0d6efd;
-    --success-color: #198754;
-    --warning-color: #ffc107;
-    --danger-color: #dc3545;
-    --info-color: #0dcaf0;
-    --dark-color: #212529;
-    --light-color: #f8f9fa;
-    --text-primary: #1a1a1a;
-    --text-secondary: #4a5568;
-    --text-muted: #6c757d;
-    --text-light: #8e8e93;
-    --bg-card: #ffffff;
-    --bg-light: #f8fafc;
-    --border-color: #e2e8f0;
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
-    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --primary-color: #3b82f6;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --info-color: #06b6d4;
+    --dark-color: #000000;
+    --light-color: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #e5e7eb;
+    --text-muted: #d1d5db;
+    --text-light: #9ca3af;
+    --bg-card: #000000;
+    --bg-light: #000000;
+    --bg-primary: #000000;
+    --border-color: #333333;
+    --shadow-sm: 0 1px 3px rgba(255, 255, 255, 0.1);
+    --shadow-md: 0 4px 6px rgba(255, 255, 255, 0.1);
+    --shadow-lg: 0 10px 15px rgba(255, 255, 255, 0.15);
 }
 
 /* Global Typography and Styles */
@@ -25,8 +33,8 @@ body {
     font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
     line-height: 1.7;
-    color: var(--text-primary);
-    background-color: #fafbfc;
+    color: #1a202c;
+    background-color: #ffffff;
 }
 
 /* Import Google Fonts for better typography */
@@ -34,25 +42,26 @@ body {
 
 /* Improved text contrast and readability */
 .text-muted {
-    color: var(--text-secondary) !important;
+    color: #d1d5db !important;
     font-weight: 500;
 }
 
 .text-light {
-    color: var(--text-light) !important;
+    color: #c4c7cc !important;
+    font-weight: 500;
 }
 
 /* Enhanced small text visibility */
 small, .small {
     font-size: 0.875rem;
-    color: var(--text-secondary);
+    color: #e5e7eb;
     font-weight: 500;
 }
 
 /* Better heading hierarchy */
 h1, h2, h3, h4, h5, h6 {
-    color: var(--text-primary);
-    font-weight: 600;
+    color: #ffffff;
+    font-weight: 700;
     line-height: 1.3;
     margin-bottom: 1rem;
 }
@@ -66,15 +75,16 @@ h6 { font-size: 1.125rem; }
 
 /* Paragraph improvements */
 p {
-    color: var(--text-primary);
+    color: #e5e7eb;
     margin-bottom: 1rem;
     line-height: 1.7;
+    font-weight: 400;
 }
 
 .lead {
     font-size: 1.2rem;
     font-weight: 400;
-    color: var(--text-secondary);
+    color: #e5e7eb;
 }
 
 .main-content {
@@ -83,7 +93,7 @@ p {
 
 /* Hero Section */
 .hero-section {
-    background: linear-gradient(135deg, var(--primary-color) 0%, #6f42c1 100%);
+    background: linear-gradient(135deg, var(--primary-color) 0%, #6366f1 100%);
     color: white;
 }
 
@@ -102,32 +112,45 @@ p {
     box-shadow: var(--shadow-sm);
 }
 
+/* Enhanced Cards */
+.card {
+    border: 1px solid #333333;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    background-color: #000000;
+    box-shadow: 0 1px 3px rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
 .card:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-    border-color: rgba(13, 110, 253, 0.2);
+    box-shadow: 0 10px 15px rgba(255, 255, 255, 0.15);
+    border-color: rgba(59, 130, 246, 0.3);
 }
 
 .card-header {
-    background-color: var(--bg-light);
-    border-bottom: 1px solid var(--border-color);
+    background-color: #000000;
+    border-bottom: 1px solid #333333;
     font-weight: 600;
-    color: var(--text-primary);
+    color: #ffffff;
 }
 
 .card-body {
     padding: 1.5rem;
+    background-color: #000000;
+    color: #ffffff;
 }
 
 .card-title {
-    color: var(--text-primary);
-    font-weight: 600;
+    color: #ffffff;
+    font-weight: 700;
     margin-bottom: 0.75rem;
 }
 
 .card-text {
-    color: var(--text-secondary);
+    color: #e5e7eb;
     line-height: 1.6;
+    font-weight: 400;
 }
 
 /* Improved Credibility Score Styling */
@@ -190,33 +213,34 @@ p {
 
 /* Enhanced Navigation */
 .navbar {
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 1px 3px rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
+    background-color: #000000 !important;
 }
 
 .navbar-brand {
     font-weight: 700;
     font-size: 1.4rem;
-    color: white !important;
+    color: #ffffff !important;
 }
 
 .navbar-nav .nav-link {
     font-weight: 500;
     transition: all 0.3s ease;
-    color: rgba(255, 255, 255, 0.9) !important;
+    color: #e5e7eb !important;
     border-radius: 6px;
     margin: 0 2px;
     padding: 0.5rem 0.75rem !important;
 }
 
 .navbar-nav .nav-link:hover {
-    color: white !important;
-    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff !important;
+    background-color: #1a1a1a;
 }
 
 .navbar-nav .nav-link.active {
-    color: white !important;
-    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff !important;
+    background-color: #1a1a1a;
 }
 
 /* Better Buttons */
@@ -277,76 +301,84 @@ p {
 /* Enhanced Forms */
 .form-control {
     border-radius: 8px;
-    border: 2px solid var(--border-color);
+    border: 2px solid #333333;
     padding: 0.75rem 1rem;
     transition: all 0.3s ease;
     font-size: 1rem;
-    color: var(--text-primary);
-    background-color: white;
+    color: #ffffff;
+    background-color: #000000;
+    font-weight: 400;
 }
 
 .form-control:focus {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
-    background-color: white;
-    color: var(--text-primary);
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.15);
+    background-color: #000000;
+    color: #ffffff;
 }
 
 .form-control::placeholder {
-    color: var(--text-light);
+    color: #c4c7cc;
     opacity: 1;
+    font-weight: 400;
 }
 
 .form-select {
     border-radius: 8px;
-    border: 2px solid var(--border-color);
+    border: 2px solid #333333;
     padding: 0.75rem 1rem;
-    color: var(--text-primary);
+    color: #ffffff;
+    background-color: #000000;
+    font-weight: 400;
 }
 
 .form-label {
     font-weight: 600;
-    color: var(--text-primary);
+    color: #ffffff;
     margin-bottom: 0.5rem;
 }
 
 /* Improved Alerts */
 .alert {
     border-radius: 10px;
-    border: none;
+    border: 1px solid;
     font-weight: 500;
     padding: 1rem 1.25rem;
     margin-bottom: 1.5rem;
 }
 
 .alert-success {
-    background: linear-gradient(45deg, #d1e7dd, #a3cfbb);
-    color: #0a3622;
+    background: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+    border-color: #10b981;
 }
 
 .alert-warning {
-    background: linear-gradient(45deg, #fff3cd, #ffeaa7);
-    color: #664d03;
+    background: rgba(245, 158, 11, 0.1);
+    color: #fbbf24;
+    border-color: #f59e0b;
 }
 
 .alert-danger {
-    background: linear-gradient(45deg, #f8d7da, #f5b7b1);
-    color: #58151c;
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+    border-color: #ef4444;
 }
 
 .alert-info {
-    background: linear-gradient(45deg, #d1ecf1, #aed6f1);
-    color: #055160;
+    background: rgba(6, 182, 212, 0.1);
+    color: #22d3ee;
+    border-color: #06b6d4;
 }
 
 /* Enhanced Statistics Cards */
 .stats-card {
-    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    background: #000000 !important;
     border-radius: 15px;
     padding: 2rem;
     text-align: center;
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-sm);
+    border: 1px solid #333333;
+    box-shadow: 0 1px 3px rgba(255, 255, 255, 0.1);
 }
 
 .stats-number {
@@ -367,14 +399,15 @@ p {
 
 /* Enhanced Dropdown Menus */
 .dropdown-menu {
-    border: 1px solid var(--border-color);
+    border: 1px solid #333333;
     border-radius: 8px;
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 10px 15px rgba(255, 255, 255, 0.15);
     padding: 0.5rem 0;
+    background-color: #000000;
 }
 
 .dropdown-item {
-    color: var(--text-primary);
+    color: #ffffff;
     font-weight: 500;
     padding: 0.5rem 1rem;
     transition: all 0.2s ease;
@@ -382,12 +415,12 @@ p {
 
 .dropdown-item:hover,
 .dropdown-item:focus {
-    background-color: var(--bg-light);
-    color: var(--text-primary);
+    background-color: #1a1a1a;
+    color: #ffffff;
 }
 
 .dropdown-header {
-    color: var(--text-secondary);
+    color: #d1d5db;
     font-weight: 600;
     font-size: 0.8rem;
     text-transform: uppercase;
@@ -396,41 +429,47 @@ p {
 
 /* List Group Improvements */
 .list-group-item {
-    border-color: var(--border-color);
-    color: var(--text-primary);
+    border-color: #333333;
+    color: #ffffff;
+    background-color: #000000;
+    font-weight: 400;
 }
 
 /* Better Table Styles */
 .table {
-    color: var(--text-primary);
+    color: #ffffff;
+    background-color: #000000;
 }
 
 .table th {
     font-weight: 600;
-    color: var(--text-primary);
-    border-bottom: 2px solid var(--border-color);
+    color: #ffffff;
+    border-bottom: 2px solid #333333;
+    background-color: #000000;
 }
 
 .table td {
-    color: var(--text-secondary);
+    color: #e5e7eb;
+    font-weight: 400;
+    border-color: #333333;
 }
 
 /* Footer Enhancement */
 .bg-dark {
-    background-color: #1a202c !important;
+    background-color: #000000 !important;
 }
 
 footer .text-light {
-    color: #e2e8f0 !important;
+    color: #e5e7eb !important;
 }
 
 footer a.text-light {
-    color: #cbd5e0 !important;
+    color: #d1d5db !important;
     transition: color 0.3s ease;
 }
 
 footer a.text-light:hover {
-    color: white !important;
+    color: var(--text-primary) !important;
 }
 
 /* Animations */
@@ -496,8 +535,8 @@ footer a.text-light:hover {
 
 /* Enhanced Content Areas */
 .bg-light {
-    background-color: var(--bg-light) !important;
-    border: 1px solid var(--border-color);
+    background-color: #000000 !important;
+    border: 1px solid #333333;
     border-radius: 8px;
 }
 
@@ -518,7 +557,9 @@ footer a.text-light:hover {
 .text-warning { color: var(--warning-color) !important; }
 .text-danger { color: var(--danger-color) !important; }
 .text-info { color: var(--info-color) !important; }
-.text-dark { color: var(--text-primary) !important; }
+.text-dark { color: #ffffff !important; }
+.text-muted { color: #d1d5db !important; font-weight: 500; }
+.text-secondary { color: #e5e7eb !important; font-weight: 500; }
 
 /* Responsive Design */
 @media (max-width: 768px) {
@@ -556,37 +597,46 @@ footer a.text-light:hover {
 }
 
 /* Dark mode improvements */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --text-primary: #e2e8f0;
-        --text-secondary: #a0aec0;
-        --text-muted: #718096;
-        --bg-card: #2d3748;
-        --bg-light: #4a5568;
-        --border-color: #4a5568;
-    }
-    
-    body {
-        background-color: #1a202c;
-        color: var(--text-primary);
-    }
-    
-    .card {
-        background-color: var(--bg-card);
-        color: var(--text-primary);
-        border-color: var(--border-color);
-    }
-    
-    .form-control {
-        background-color: var(--bg-card);
-        border-color: var(--border-color);
-        color: var(--text-primary);
-    }
-    
-    .form-control:focus {
-        background-color: var(--bg-card);
-        color: var(--text-primary);
-    }
+/* Remove the conditional dark mode as we're implementing full dark theme */
+
+/* Additional dark theme enhancements */
+.modal-content {
+    background-color: #000000;
+    border: 1px solid #333333;
+    color: #ffffff;
+}
+
+.modal-header {
+    border-bottom: 1px solid #333333;
+    background-color: #000000;
+}
+
+.modal-footer {
+    border-top: 1px solid #333333;
+    background-color: #000000;
+}
+
+.offcanvas {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.toast {
+    background-color: #000000;
+    border: 1px solid #333333;
+    color: #ffffff;
+}
+
+.breadcrumb {
+    background-color: #000000;
+}
+
+.breadcrumb-item a {
+    color: #e5e7eb;
+}
+
+.breadcrumb-item.active {
+    color: #d1d5db;
 }
 
 /* Print styles */

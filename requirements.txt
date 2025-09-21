@@ -1,0 +1,68 @@
+# Core Django Framework
+Django==5.2.6
+djangorestframework==3.16.1
+django-cors-headers==4.9.0
+django-extensions==4.1
+
+# Database
+psycopg2-binary==2.9.10
+
+# Google AI and APIs
+google-generativeai==0.8.5
+google-api-python-client==2.182.0
+google-auth==2.40.3
+google-auth-httplib2==0.2.0
+
+# YouTube and Video Processing
+pytube==15.0.0
+
+# Image Processing and OCR
+Pillow==11.3.0
+pytesseract==0.3.13
+
+# Web Scraping and HTML Processing
+beautifulsoup4==4.13.5
+requests==2.32.5
+
+# PDF Generation
+reportlab==4.4.4
+
+# Office Document Generation
+python-docx==1.2.0
+python-pptx==1.0.2
+openpyxl==3.1.5
+XlsxWriter==3.2.9
+lxml==6.0.1
+et-xmlfile==2.0.0
+
+# Environment and Configuration
+python-dotenv==1.1.1
+python-decouple==3.8
+
+# Database URL parsing
+dj-database-url==3.0.1
+
+# Web Framework (Flask for additional services)
+Flask==3.1.2
+
+# Audio/Video Analysis
+assemblyai==0.42.1
+
+# Azure AI Services
+azure-ai-documentintelligence==1.0.2
+azure-core==1.35.0
+
+# Async Support
+httpx==0.28.1
+websockets==15.0.1
+
+# Validation and Parsing
+pydantic==2.11.7
+
+# Utility Libraries
+tqdm==4.67.1
+click==8.2.1
+colorama==0.4.6
+
+# Development and Testing
+pyserial==3.5

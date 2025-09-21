@@ -1,58 +1,65 @@
-/* Typography and Visibility Improvements for Templates */
+/* Typography and Visibility Improvements for Templates - Pure Black Theme */
 
-/* Better text contrast in cards */
+/* Global text improvements for pure black theme */
+body {
+    color: #ffffff !important;
+    background-color: #000000 !important;
+}
+
+/* Better text contrast in cards for dark theme */
 .card .text-muted {
-    color: #5a6c7d !important;
+    color: #d1d5db !important;
     font-weight: 500;
 }
 
 .card-header .text-muted {
-    color: #4a5568 !important;
+    color: #e5e7eb !important;
     font-weight: 600;
 }
 
-/* Improve visibility in bg-light containers */
+/* Improve visibility in bg-light containers for pure black theme */
 .bg-light {
-    background-color: #f8fafc !important;
-    border: 1px solid #e2e8f0;
+    background-color: #000000 !important;
+    border: 1px solid #333333;
 }
 
 .bg-light .text-muted,
 .bg-light small {
-    color: #4a5568 !important;
-    font-weight: 500;
+    color: #e5e7eb !important;
+    font-weight: 600;
 }
 
 .bg-light p {
-    color: #2d3748 !important;
+    color: #ffffff !important;
+    font-weight: 500;
 }
 
-/* Analysis detail page improvements */
+/* Analysis detail page improvements for pure black theme */
 .analysis-content {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #000000;
+    border: 2px solid #333333;
     padding: 1.5rem;
     border-radius: 8px;
-    color: #1a202c !important;
+    color: #ffffff !important;
     font-weight: 500;
     line-height: 1.6;
 }
 
-/* Statistics section improvements */
+/* Statistics section improvements for dark theme */
 .stats-section small {
-    color: #4a5568 !important;
+    color: #e5e7eb !important;
     font-weight: 600;
     font-size: 0.9rem;
 }
 
-/* Fact check section improvements */
+/* Fact check section improvements for dark theme */
 .fact-check-item .text-muted {
-    color: #4a5568 !important;
+    color: #d1d5db !important;
     font-weight: 500;
 }
 
 .blockquote-footer {
-    color: #5a6c7d !important;
+    color: #d1d5db !important;
     font-weight: 500;
 }
 
@@ -107,64 +114,144 @@ footer .text-muted {
 
 /* Form helper text */
 .form-text {
-    color: #4a5568 !important;
-    font-weight: 500;
+    color: #374151 !important;
+    font-weight: 600;
 }
 
 /* Empty state improvements */
 .empty-state .text-muted {
-    color: #5a6c7d !important;
-    font-weight: 500;
+    color: #374151 !important;
+    font-weight: 600;
 }
 
 /* Dropdown menu improvements */
 .dropdown-item small {
-    color: #5a6c7d !important;
-    font-weight: 500;
+    color: #4b5563 !important;
+    font-weight: 600;
 }
 
 /* List items improvements */
 .list-group-item .text-muted {
-    color: #4a5568 !important;
-    font-weight: 500;
+    color: #374151 !important;
+    font-weight: 600;
 }
 
 /* Profile settings improvements */
 .profile-section .text-muted {
-    color: #4a5568 !important;
+    color: #374151 !important;
+    font-weight: 700;
+}
+
+/* Global text overrides for dark theme */
+.text-muted {
+    color: #d1d5db !important;
+    font-weight: 500;
+}
+
+.text-secondary {
+    color: #e5e7eb !important;
+    font-weight: 500;
+}
+
+small {
+    color: #d1d5db !important;
+    font-weight: 500;
+}
+
+/* Card improvements for pure black theme */
+.card {
+    background-color: #000000 !important;
+    border: 1px solid #333333 !important;
+    color: #ffffff !important;
+}
+
+.card-body {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+/* Statistics cards improvements for pure black theme */
+.stats-card {
+    background: #000000 !important;
+    border: 1px solid #333333 !important;
+}
+
+.stats-card p,
+.stats-card small {
+    color: #e5e7eb !important;
     font-weight: 600;
 }
 
-/* Responsive improvements for mobile */
+/* Responsive improvements for mobile - Pure Black Theme */
 @media (max-width: 768px) {
+    body {
+        font-size: 16px !important;
+        color: #ffffff !important;
+        background-color: #000000 !important;
+    }
+    
     .text-muted {
-        font-size: 0.9rem !important;
-        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        font-weight: 500 !important;
+        color: #d1d5db !important;
     }
     
     .bg-light .text-muted {
-        color: #2d3748 !important;
+        color: #e5e7eb !important;
+        font-weight: 600;
     }
     
     small.text-muted {
-        font-size: 0.85rem !important;
-        color: #4a5568 !important;
+        font-size: 0.9rem !important;
+        color: #d1d5db !important;
+        font-weight: 500;
+    }
+    
+    .card-text {
+        font-size: 0.95rem !important;
+        color: #e5e7eb !important;
+        font-weight: 500;
+    }
+    
+    p {
+        color: #ffffff !important;
+        font-weight: 500;
+    }
+    
+    .lead {
+        color: #e5e7eb !important;
+        font-weight: 500;
+    }
+    
+    .navbar {
+        background-color: #000000 !important;
     }
 }
 
-/* High contrast mode support */
+/* High contrast mode support - Pure Black Theme */
 @media (prefers-contrast: high) {
     .text-muted {
-        color: #2d3748 !important;
+        color: #e5e7eb !important;
         font-weight: 600 !important;
     }
     
     .bg-light .text-muted {
-        color: #1a202c !important;
+        color: #ffffff !important;
+        font-weight: 700;
     }
     
     small.text-muted {
-        color: #2d3748 !important;
+        color: #e5e7eb !important;
         font-weight: 600 !important;
+    }
+    
+    body {
+        color: #ffffff !important;
+        background-color: #000000 !important;
+    }
+    
+    .card {
+        background-color: #000000 !important;
+        border: 2px solid #6b7280 !important;
     }
 }
