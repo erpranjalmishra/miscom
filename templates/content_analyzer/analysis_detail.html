@@ -1,0 +1,464 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Analysis Results - Misinformation Detection Platform{% endblock %}
+
+{% block extra_css %}
+<style>
+.risk-badge {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+}
+.credibility-score {
+    font-size: 3rem;
+    font-weight: bold;
+}
+.flag-item {
+    border-left: 4px solid;
+    padding-left: 1rem;
+    margin-bottom: 1rem;
+}
+.flag-high { border-left-color: #dc3545; }
+.flag-medium { border-left-color: #ffc107; }
+.flag-low { border-left-color: #28a745; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Analysis Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h1 class="h2">Analysis Results</h1>
+                    <p class="text-muted mb-0">
+                        Analyzed on {{ analysis.analysis_date|date:"F d, Y \a\t g:i A" }}
+                        {% if analysis.source %}
+                            | Source: {{ analysis.source.name }}
+                        {% endif %}
+                    </p>
+                </div>
+                <div class="btn-group" role="group">
+                    {% if can_edit %}
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-download"></i> Export
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><h6 class="dropdown-header">Export Formats</h6></li>
+                                <li><a class="dropdown-item" href="{% url 'export_analysis' analysis.id %}?format=json">
+                                    <i class="bi bi-file-earmark-code"></i> JSON Data
+                                </a></li>
+                                <li><a class="dropdown-item" href="{% url 'export_analysis' analysis.id %}?format=txt">
+                                    <i class="bi bi-file-earmark-text"></i> Text Report
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{% url 'export_analysis' analysis.id %}?format=pdf">
+                                    <i class="bi bi-file-earmark-pdf"></i> PDF Report
+                                </a></li>
+                                <li><a class="dropdown-item" href="{% url 'export_analysis' analysis.id %}?format=docx">
+                                    <i class="bi bi-file-earmark-word"></i> Word Document
+                                </a></li>
+                                <li><a class="dropdown-item" href="{% url 'export_analysis' analysis.id %}?format=pptx">
+                                    <i class="bi bi-file-earmark-ppt"></i> PowerPoint
+                                </a></li>
+                                <li><a class="dropdown-item" href="{% url 'export_analysis' analysis.id %}?format=excel">
+                                    <i class="bi bi-file-earmark-excel"></i> Excel Spreadsheet
+                                </a></li>
+                            </ul>
+                        </div>
+                    {% endif %}
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'submit_feedback' analysis.id %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-chat-square-text"></i> Feedback
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Analysis Results -->
+    <div class="row mb-4">
+        <!-- Credibility Score -->
+        <div class="col-lg-4 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Credibility Score</h5>
+                    <div class="credibility-score 
+                        {% if analysis.credibility_score >= 70 %}text-success
+                        {% elif analysis.credibility_score >= 40 %}text-warning
+                        {% else %}text-danger{% endif %}">
+                        {{ analysis.credibility_score }}%
+                    </div>
+                    <div class="progress mt-3">
+                        <div class="progress-bar 
+                            {% if analysis.credibility_score >= 70 %}bg-success
+                            {% elif analysis.credibility_score >= 40 %}bg-warning
+                            {% else %}bg-danger{% endif %}" 
+                            style="width: {{ analysis.credibility_score }}%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Level -->
+        <div class="col-lg-4 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Risk Level</h5>
+                    <div class="my-4">
+                        <span class="badge risk-badge 
+                            {% if analysis.risk_level == 'HIGH' %}bg-danger
+                            {% elif analysis.risk_level == 'MEDIUM' %}bg-warning
+                            {% else %}bg-success{% endif %}">
+                            {{ analysis.get_risk_level_display }}
+                        </span>
+                    </div>
+                    <small class="text-muted">
+                        Confidence: {{ analysis.confidence_level }}%
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Type -->
+        <div class="col-lg-4 mb-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Content Type</h5>
+                    <div class="my-4">
+                        <i class="bi 
+                            {% if analysis.content_type == 'article' %}bi-newspaper
+                            {% elif analysis.content_type == 'social_media' %}bi-chat-square-text
+                            {% elif analysis.content_type == 'email' %}bi-envelope
+                            {% else %}bi-file-text{% endif %} 
+                            text-primary" style="font-size: 2rem;">
+                        </i>
+                        <p class="mt-2 mb-0">{{ analysis.get_content_type_display }}</p>
+                    </div>
+                    {% if analysis.source_url %}
+                        <a href="{{ analysis.source_url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-link-45deg"></i> View Source
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Preview -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-file-text"></i> Analyzed Content
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="analysis-content">
+                        <p class="mb-0" style="white-space: pre-wrap; color: #1a202c; font-weight: 500;">{{ analysis.original_content }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analysis Summary -->
+    {% if analysis.fact_check_summary %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-clipboard-check"></i> Analysis Summary
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p>{{ analysis.fact_check_summary }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Misinformation Flags -->
+    {% if analysis.misinformation_flags %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-flag"></i> Misinformation Flags 
+                        <span class="badge bg-secondary">{{ analysis.misinformation_flags|length }}</span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% for flag in analysis.misinformation_flags %}
+                        <div class="flag-item flag-{{ flag.severity|lower }}">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-1">
+                                        {{ flag.type|title }}
+                                        <span class="badge 
+                                            {% if flag.severity == 'HIGH' %}bg-danger
+                                            {% elif flag.severity == 'MEDIUM' %}bg-warning
+                                            {% else %}bg-success{% endif %} ms-2">
+                                            {{ flag.severity }}
+                                        </span>
+                                    </h6>
+                                    <p class="mb-1">{{ flag.description }}</p>
+                                    {% if flag.evidence %}
+                                        <small class="text-muted">
+                                            <strong>Evidence:</strong> {{ flag.evidence }}
+                                        </small>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Bias Analysis -->
+    {% if analysis.bias_analysis %}
+    <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-bar-chart"></i> Bias Analysis
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if analysis.bias_analysis.political_bias %}
+                        <div class="mb-3">
+                            <strong>Political Bias:</strong>
+                            <span class="badge bg-info ms-2">{{ analysis.bias_analysis.political_bias }}</span>
+                            {% if analysis.bias_analysis.bias_strength %}
+                                <small class="text-muted">({{ analysis.bias_analysis.bias_strength }})</small>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                    
+                    {% if analysis.bias_analysis.emotional_language %}
+                        <div class="mb-3">
+                            <strong>Emotional Language:</strong>
+                            <span class="badge 
+                                {% if analysis.bias_analysis.emotional_language == 'HIGH' %}bg-danger
+                                {% elif analysis.bias_analysis.emotional_language == 'MEDIUM' %}bg-warning
+                                {% else %}bg-success{% endif %} ms-2">
+                                {{ analysis.bias_analysis.emotional_language }}
+                            </span>
+                        </div>
+                    {% endif %}
+                    
+                    {% if analysis.bias_analysis.sensationalism %}
+                        <div class="mb-0">
+                            <strong>Sensationalism:</strong>
+                            <span class="badge 
+                                {% if analysis.bias_analysis.sensationalism == 'HIGH' %}bg-danger
+                                {% elif analysis.bias_analysis.sensationalism == 'MEDIUM' %}bg-warning
+                                {% else %}bg-success{% endif %} ms-2">
+                                {{ analysis.bias_analysis.sensationalism }}
+                            </span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Source Quality Indicators -->
+        <div class="col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-shield-check"></i> Source Quality
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if analysis.source_quality_indicators %}
+                        <ul class="list-unstyled mb-0">
+                            {% for indicator in analysis.source_quality_indicators %}
+                                <li class="mb-2">
+                                    <i class="bi bi-arrow-right text-muted"></i> {{ indicator }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted mb-0">No specific source quality indicators identified.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Fact Checks -->
+    {% if fact_checks %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-search"></i> Fact-Check Results
+                        <span class="badge bg-secondary">{{ fact_checks|length }}</span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% for fact_check in fact_checks %}
+                        <div class="border-start border-3 
+                            {% if fact_check.verdict == 'TRUE' or fact_check.verdict == 'MOSTLY_TRUE' %}border-success
+                            {% elif fact_check.verdict == 'MIXED' %}border-warning
+                            {% else %}border-danger{% endif %} 
+                            ps-3 mb-4">
+                            
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="mb-0">Claim Analysis</h6>
+                                <div>
+                                    <span class="badge 
+                                        {% if fact_check.verdict == 'TRUE' %}bg-success
+                                        {% elif fact_check.verdict == 'MOSTLY_TRUE' %}bg-success
+                                        {% elif fact_check.verdict == 'MIXED' %}bg-warning
+                                        {% elif fact_check.verdict == 'MOSTLY_FALSE' %}bg-danger
+                                        {% elif fact_check.verdict == 'FALSE' %}bg-danger
+                                        {% else %}bg-secondary{% endif %} me-2">
+                                        {{ fact_check.get_verdict_display }}
+                                    </span>
+                                    <small class="text-muted">{{ fact_check.accuracy_score }}% accuracy</small>
+                                </div>
+                            </div>
+                            
+                            <blockquote class="blockquote-footer mb-2">
+                                {{ fact_check.claim_text }}
+                            </blockquote>
+                            
+                            <p class="mb-2">{{ fact_check.explanation }}</p>
+                            
+                            {% if fact_check.sources %}
+                                <div class="mb-2">
+                                    <strong>Sources:</strong>
+                                    <ul class="list-unstyled ms-3">
+                                        {% for source in fact_check.sources %}
+                                            <li><small class="text-muted">• {{ source }}</small></li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% endif %}
+                            
+                            {% if fact_check.context %}
+                                <div class="mb-2">
+                                    <strong>Context:</strong>
+                                    <small class="text-muted">{{ fact_check.context }}</small>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Recommendations -->
+    {% if analysis.recommendations %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-lightbulb"></i> Recommendations
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        {% for recommendation in analysis.recommendations %}
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle text-primary me-2"></i>
+                                {{ recommendation }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Actions -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">What's Next?</h5>
+                    <div class="btn-group" role="group">
+                        <a href="{% url 'analyze' %}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Analyze More Content
+                        </a>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'analysis_history' %}" class="btn btn-outline-primary">
+                                <i class="bi bi-clock-history"></i> View History
+                            </a>
+                            {% if can_edit %}
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-outline-success dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="bi bi-download"></i> Export Analysis
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><h6 class="dropdown-header">Choose Format</h6></li>
+                                        <li><a class="dropdown-item" href="{% url 'export_analysis' analysis.id %}?format=pdf">
+                                            <i class="bi bi-file-earmark-pdf text-danger"></i> PDF Report
+                                        </a></li>
+                                        <li><a class="dropdown-item" href="{% url 'export_analysis' analysis.id %}?format=docx">
+                                            <i class="bi bi-file-earmark-word text-primary"></i> Word Document
+                                        </a></li>
+                                        <li><a class="dropdown-item" href="{% url 'export_analysis' analysis.id %}?format=pptx">
+                                            <i class="bi bi-file-earmark-ppt text-warning"></i> PowerPoint
+                                        </a></li>
+                                        <li><a class="dropdown-item" href="{% url 'export_analysis' analysis.id %}?format=excel">
+                                            <i class="bi bi-file-earmark-excel text-success"></i> Excel Spreadsheet
+                                        </a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item" href="{% url 'export_analysis' analysis.id %}?format=txt">
+                                            <i class="bi bi-file-earmark-text text-secondary"></i> Text Report
+                                        </a></li>
+                                        <li><a class="dropdown-item" href="{% url 'export_analysis' analysis.id %}?format=json">
+                                            <i class="bi bi-file-earmark-code text-info"></i> JSON Data
+                                        </a></li>
+                                    </ul>
+                                </div>
+                            {% endif %}
+                            {% if not user_feedback %}
+                                <a href="{% url 'submit_feedback' analysis.id %}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-chat-square-text"></i> Provide Feedback
+                                </a>
+                            {% endif %}
+                        {% endif %}
+                        <a href="{% url 'public_analyses' %}" class="btn btn-outline-info">
+                            <i class="bi bi-globe"></i> Browse Public Analyses
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add tooltips to badges and icons
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+});
+</script>
+{% endblock %}

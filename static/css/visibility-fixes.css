@@ -1,0 +1,170 @@
+/* Typography and Visibility Improvements for Templates */
+
+/* Better text contrast in cards */
+.card .text-muted {
+    color: #5a6c7d !important;
+    font-weight: 500;
+}
+
+.card-header .text-muted {
+    color: #4a5568 !important;
+    font-weight: 600;
+}
+
+/* Improve visibility in bg-light containers */
+.bg-light {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0;
+}
+
+.bg-light .text-muted,
+.bg-light small {
+    color: #4a5568 !important;
+    font-weight: 500;
+}
+
+.bg-light p {
+    color: #2d3748 !important;
+}
+
+/* Analysis detail page improvements */
+.analysis-content {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 1.5rem;
+    border-radius: 8px;
+    color: #1a202c !important;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* Statistics section improvements */
+.stats-section small {
+    color: #4a5568 !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Fact check section improvements */
+.fact-check-item .text-muted {
+    color: #4a5568 !important;
+    font-weight: 500;
+}
+
+.blockquote-footer {
+    color: #5a6c7d !important;
+    font-weight: 500;
+}
+
+/* History page improvements */
+.history-item .text-muted {
+    color: #4a5568 !important;
+    font-weight: 500;
+}
+
+/* Dashboard improvements */
+.dashboard-stat .text-muted {
+    color: #4a5568 !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Badge improvements for better contrast */
+.badge.bg-light {
+    background-color: #e2e8f0 !important;
+    color: #2d3748 !important;
+    font-weight: 600;
+    border: 1px solid #cbd5e0;
+}
+
+/* Feedback form improvements */
+.feedback-form .text-muted {
+    color: #4a5568 !important;
+    font-weight: 500;
+}
+
+/* Help page improvements */
+.help-section .text-muted {
+    color: #4a5568 !important;
+    font-weight: 500;
+}
+
+.accordion-body {
+    color: #2d3748 !important;
+    line-height: 1.6;
+}
+
+/* Public analyses improvements */
+.public-analysis .text-muted {
+    color: #4a5568 !important;
+    font-weight: 500;
+}
+
+/* Footer text improvements */
+footer .text-muted {
+    color: #a0aec0 !important;
+}
+
+/* Form helper text */
+.form-text {
+    color: #4a5568 !important;
+    font-weight: 500;
+}
+
+/* Empty state improvements */
+.empty-state .text-muted {
+    color: #5a6c7d !important;
+    font-weight: 500;
+}
+
+/* Dropdown menu improvements */
+.dropdown-item small {
+    color: #5a6c7d !important;
+    font-weight: 500;
+}
+
+/* List items improvements */
+.list-group-item .text-muted {
+    color: #4a5568 !important;
+    font-weight: 500;
+}
+
+/* Profile settings improvements */
+.profile-section .text-muted {
+    color: #4a5568 !important;
+    font-weight: 600;
+}
+
+/* Responsive improvements for mobile */
+@media (max-width: 768px) {
+    .text-muted {
+        font-size: 0.9rem !important;
+        font-weight: 600 !important;
+    }
+    
+    .bg-light .text-muted {
+        color: #2d3748 !important;
+    }
+    
+    small.text-muted {
+        font-size: 0.85rem !important;
+        color: #4a5568 !important;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .text-muted {
+        color: #2d3748 !important;
+        font-weight: 600 !important;
+    }
+    
+    .bg-light .text-muted {
+        color: #1a202c !important;
+    }
+    
+    small.text-muted {
+        color: #2d3748 !important;
+        font-weight: 600 !important;
+    }
+}

@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block title %}About - Misinformation Detection Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold">About Our Platform</h1>
+                <p class="lead text-muted">
+                    Empowering users to identify and combat misinformation using advanced AI technology
+                </p>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-5">
+                    <h2 class="h3 mb-4">
+                        <i class="bi bi-bullseye text-primary"></i> Our Mission
+                    </h2>
+                    <p class="lead">
+                        To create a more informed and truthful digital environment by providing 
+                        accessible, AI-powered tools for detecting misinformation, bias, and 
+                        unreliable content.
+                    </p>
+                    <p>
+                        In today's digital age, misinformation spreads faster than ever before. 
+                        Our platform leverages Google's advanced Gemini AI technology to help 
+                        users critically evaluate content they encounter online, making the 
+                        internet a more trustworthy place for everyone.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-robot text-primary" style="font-size: 3rem;"></i>
+                            <h4 class="mt-3">AI-Powered Analysis</h4>
+                            <p class="text-muted">
+                                Utilizing Google Gemini's advanced natural language processing 
+                                to analyze content for factual accuracy and credibility.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-people text-success" style="font-size: 3rem;"></i>
+                            <h4 class="mt-3">Community-Driven</h4>
+                            <p class="text-muted">
+                                Users can share analyses, provide feedback, and contribute 
+                                to improving the accuracy of our detection algorithms.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-shield-check text-info" style="font-size: 3rem;"></i>
+                            <h4 class="mt-3">Transparent Process</h4>
+                            <p class="text-muted">
+                                All analyses include detailed explanations, sources, and 
+                                confidence levels to help users understand the results.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-globe text-warning" style="font-size: 3rem;"></i>
+                            <h4 class="mt-3">Free & Accessible</h4>
+                            <p class="text-muted">
+                                Core functionality is available for free to ensure everyone 
+                                has access to misinformation detection tools.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-5">
+                    <h2 class="h3 mb-4">
+                        <i class="bi bi-gear text-primary"></i> How It Works
+                    </h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ol class="list-group list-group-numbered">
+                                <li class="list-group-item border-0 bg-transparent">
+                                    <strong>Content Submission:</strong> Users paste text content they want to analyze
+                                </li>
+                                <li class="list-group-item border-0 bg-transparent">
+                                    <strong>AI Analysis:</strong> Google Gemini AI processes the content for various indicators
+                                </li>
+                                <li class="list-group-item border-0 bg-transparent">
+                                    <strong>Comprehensive Report:</strong> System generates detailed analysis with scores and explanations
+                                </li>
+                                <li class="list-group-item border-0 bg-transparent">
+                                    <strong>User Feedback:</strong> Users can provide feedback to improve future analyses
+                                </li>
+                            </ol>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Analysis Includes:</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-check-circle text-success"></i> Credibility scoring (0-100)</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Risk level assessment</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Bias detection</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Fact-checking of claims</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Source credibility evaluation</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Actionable recommendations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-5">
+                    <h2 class="h3 mb-4">
+                        <i class="bi bi-exclamation-triangle text-warning"></i> Important Disclaimers
+                    </h2>
+                    <div class="alert alert-warning">
+                        <h6 class="alert-heading">AI Analysis Limitations</h6>
+                        <p class="mb-0">
+                            While our AI-powered analysis is sophisticated, it should be used as a tool 
+                            to assist critical thinking, not replace it. Always consider multiple sources 
+                            and use your judgment when evaluating information.
+                        </p>
+                    </div>
+                    
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="bi bi-info-circle text-info"></i>
+                            Results are based on AI analysis and may not be 100% accurate
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-info-circle text-info"></i>
+                            Context and nuance may be missed by automated analysis
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-info-circle text-info"></i>
+                            Rapidly evolving situations may not be fully captured
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-info-circle text-info"></i>
+                            Users should verify important information through multiple reliable sources
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm">
+                <div class="card-body p-5">
+                    <h2 class="h3 mb-4">
+                        <i class="bi bi-people text-primary"></i> About TeamVMiCom
+                    </h2>
+                    <p>
+                        TeamVMiCom is dedicated to developing innovative solutions for digital literacy 
+                        and information verification. Our team combines expertise in artificial intelligence, 
+                        journalism, and user experience design to create tools that empower users to 
+                        navigate the complex information landscape of the digital age.
+                    </p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-4 text-center">
+                            <i class="bi bi-lightbulb text-warning" style="font-size: 2rem;"></i>
+                            <h6 class="mt-2">Innovation</h6>
+                            <small class="text-muted">Cutting-edge AI technology</small>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="bi bi-heart text-danger" style="font-size: 2rem;"></i>
+                            <h6 class="mt-2">Ethics</h6>
+                            <small class="text-muted">Responsible AI development</small>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="bi bi-globe text-success" style="font-size: 2rem;"></i>
+                            <h6 class="mt-2">Impact</h6>
+                            <small class="text-muted">Making a difference globally</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,472 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - Misinformation Detector{% endblock %}
+
+{% block extra_css %}
+<style>
+    .analysis-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .analysis-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .reliability-badge {
+        font-size: 0.8rem;
+        padding: 0.3rem 0.6rem;
+    }
+    .stats-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px;
+    }
+    .upload-zone {
+        border: 2px dashed #007bff;
+        border-radius: 10px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    .upload-zone:hover {
+        border-color: #0056b3;
+        background-color: #f8f9fa;
+    }
+    .upload-zone.dragover {
+        border-color: #28a745;
+        background-color: #d4edda;
+    }
+    .analysis-type-btn {
+        border: 2px solid #007bff;
+        background: white;
+        transition: all 0.3s;
+    }
+    .analysis-type-btn:hover, .analysis-type-btn.active {
+        background: #007bff;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="https://via.placeholder.com/50" alt="User Avatar" class="rounded-circle me-3">
+                        <div>
+                            <h6 class="mb-0">{{ user.get_full_name|default:user.username }}</h6>
+                            <small class="text-muted">{{ user.email }}</small>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-card p-3 mb-3">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <h4 class="mb-0">{{ total_analyses }}</h4>
+                                <small>Total Analyses</small>
+                            </div>
+                            <div class="col-6">
+                                <h4 class="mb-0">{{ recent_analyses }}</h4>
+                                <small>This Month</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#overview"><i class="fas fa-chart-line me-2"></i>Overview</a>
+                        <a class="nav-link" href="#new-analysis"><i class="fas fa-plus me-2"></i>New Analysis</a>
+                        <a class="nav-link" href="#history"><i class="fas fa-history me-2"></i>History</a>
+                        <a class="nav-link" href="{% url 'profile' %}"><i class="fas fa-user me-2"></i>Profile</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <!-- Overview Section -->
+            <div id="overview" class="section">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Dashboard Overview</h2>
+                    <button class="btn btn-primary" onclick="showNewAnalysis()">
+                        <i class="fas fa-plus me-2"></i>New Analysis
+                    </button>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card text-center border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-primary mb-2">
+                                    <i class="fas fa-search fa-2x"></i>
+                                </div>
+                                <h5>{{ total_analyses }}</h5>
+                                <small class="text-muted">Total Analyses</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card text-center border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-success mb-2">
+                                    <i class="fas fa-shield-alt fa-2x"></i>
+                                </div>
+                                <h5>{{ reliable_count }}</h5>
+                                <small class="text-muted">Reliable Content</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card text-center border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-warning mb-2">
+                                    <i class="fas fa-exclamation-triangle fa-2x"></i>
+                                </div>
+                                <h5>{{ questionable_count }}</h5>
+                                <small class="text-muted">Questionable</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card text-center border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-danger mb-2">
+                                    <i class="fas fa-times-circle fa-2x"></i>
+                                </div>
+                                <h5>{{ unreliable_count }}</h5>
+                                <small class="text-muted">Unreliable</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- New Analysis Section -->
+            <div id="new-analysis" class="section" style="display: none;">
+                <h3 class="mb-4">Start New Analysis</h3>
+                
+                <!-- Analysis Type Selection -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h5 class="mb-3">Choose Analysis Type:</h5>
+                        <div class="row">
+                            <div class="col-md-2 mb-2">
+                                <button class="btn analysis-type-btn w-100 active" onclick="selectAnalysisType('text', this)">
+                                    <i class="fas fa-font d-block mb-1"></i>
+                                    <small>Text</small>
+                                </button>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <button class="btn analysis-type-btn w-100" onclick="selectAnalysisType('url', this)">
+                                    <i class="fas fa-link d-block mb-1"></i>
+                                    <small>URL/Link</small>
+                                </button>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <button class="btn analysis-type-btn w-100" onclick="selectAnalysisType('youtube', this)">
+                                    <i class="fab fa-youtube d-block mb-1"></i>
+                                    <small>YouTube</small>
+                                </button>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <button class="btn analysis-type-btn w-100" onclick="selectAnalysisType('facebook', this)">
+                                    <i class="fab fa-facebook d-block mb-1"></i>
+                                    <small>Facebook</small>
+                                </button>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <button class="btn analysis-type-btn w-100" onclick="selectAnalysisType('linkedin', this)">
+                                    <i class="fab fa-linkedin d-block mb-1"></i>
+                                    <small>LinkedIn</small>
+                                </button>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <button class="btn analysis-type-btn w-100" onclick="selectAnalysisType('image', this)">
+                                    <i class="fas fa-image d-block mb-1"></i>
+                                    <small>Image/Screenshot</small>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Analysis Forms -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <!-- Text Analysis Form -->
+                        <div id="text-form" class="analysis-form">
+                            <form method="post" action="{% url 'analyze' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="analysis_type" value="text">
+                                <div class="mb-3">
+                                    <label for="text-content" class="form-label">Enter text content to analyze:</label>
+                                    <textarea class="form-control" id="text-content" name="content" rows="6" 
+                                              placeholder="Paste the text content you want to analyze for misinformation..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search me-2"></i>Analyze Text
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- URL Analysis Form -->
+                        <div id="url-form" class="analysis-form" style="display: none;">
+                            <form method="post" action="{% url 'analyze_url' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="analysis_type" value="url">
+                                <div class="mb-3">
+                                    <label for="url-content" class="form-label">Enter URL to analyze:</label>
+                                    <input type="url" class="form-control" id="url-content" name="url" 
+                                           placeholder="https://example.com/article-or-post">
+                                    <div class="form-text">Supports news articles, blog posts, and social media posts</div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-link me-2"></i>Analyze URL
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- YouTube Analysis Form -->
+                        <div id="youtube-form" class="analysis-form" style="display: none;">
+                            <form method="post" action="{% url 'analyze_youtube' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="analysis_type" value="youtube">
+                                <div class="mb-3">
+                                    <label for="youtube-url" class="form-label">YouTube Video URL:</label>
+                                    <input type="url" class="form-control" id="youtube-url" name="youtube_url" 
+                                           placeholder="https://www.youtube.com/watch?v=...">
+                                    <div class="form-text">We'll analyze the video title, description, and comments for misinformation</div>
+                                </div>
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fab fa-youtube me-2"></i>Analyze YouTube Video
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- Facebook Analysis Form -->
+                        <div id="facebook-form" class="analysis-form" style="display: none;">
+                            <form method="post" action="{% url 'analyze_social' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="analysis_type" value="facebook">
+                                <input type="hidden" name="platform" value="facebook">
+                                <div class="mb-3">
+                                    <label for="facebook-url" class="form-label">Facebook Post URL:</label>
+                                    <input type="url" class="form-control" id="facebook-url" name="social_url" 
+                                           placeholder="https://www.facebook.com/...">
+                                    <div class="form-text">Analyze Facebook posts, articles, and shared content</div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="background: #1877f2;">
+                                    <i class="fab fa-facebook me-2"></i>Analyze Facebook Post
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- LinkedIn Analysis Form -->
+                        <div id="linkedin-form" class="analysis-form" style="display: none;">
+                            <form method="post" action="{% url 'analyze_social' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="analysis_type" value="linkedin">
+                                <input type="hidden" name="platform" value="linkedin">
+                                <div class="mb-3">
+                                    <label for="linkedin-url" class="form-label">LinkedIn Post URL:</label>
+                                    <input type="url" class="form-control" id="linkedin-url" name="social_url" 
+                                           placeholder="https://www.linkedin.com/feed/update/...">
+                                    <div class="form-text">Analyze LinkedIn posts and articles for misinformation</div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="background: #0077b5;">
+                                    <i class="fab fa-linkedin me-2"></i>Analyze LinkedIn Post
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- Image/Screenshot Analysis Form -->
+                        <div id="image-form" class="analysis-form" style="display: none;">
+                            <form method="post" action="{% url 'analyze_image' %}" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <input type="hidden" name="analysis_type" value="image">
+                                <div class="mb-3">
+                                    <label for="image-upload" class="form-label">Upload Screenshot or Image:</label>
+                                    <div class="upload-zone" onclick="document.getElementById('image-upload').click()">
+                                        <i class="fas fa-cloud-upload-alt fa-3x mb-3 text-primary"></i>
+                                        <p class="mb-2">Click to upload or drag and drop</p>
+                                        <small class="text-muted">PNG, JPG, JPEG up to 10MB</small>
+                                        <input type="file" class="form-control d-none" id="image-upload" name="image" 
+                                               accept="image/*" onchange="handleFileSelect(this)">
+                                    </div>
+                                    <div id="file-preview" class="mt-3" style="display: none;"></div>
+                                </div>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-image me-2"></i>Analyze Image
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Analysis History Section -->
+            <div id="history" class="section" style="display: none;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3>Analysis History</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-outline-secondary btn-sm" onclick="filterHistory('all')">All</button>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="filterHistory('reliable')">Reliable</button>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="filterHistory('questionable')">Questionable</button>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="filterHistory('unreliable')">Unreliable</button>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    {% for analysis in recent_analyses_list %}
+                    <div class="col-md-6 mb-3">
+                        <div class="card analysis-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="card-title">{{ analysis.content_type|title }} Analysis</h6>
+                                    <span class="badge reliability-badge
+                                        {% if analysis.overall_score >= 80 %}bg-success
+                                        {% elif analysis.overall_score >= 60 %}bg-warning
+                                        {% else %}bg-danger{% endif %}">
+                                        {{ analysis.overall_score }}% Reliable
+                                    </span>
+                                </div>
+                                <p class="card-text text-muted small">
+                                    {{ analysis.content|truncatechars:100 }}
+                                </p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">{{ analysis.created_at|timesince }} ago</small>
+                                    <a href="{% url 'analysis_detail' analysis.id %}" class="btn btn-sm btn-outline-primary">
+                                        View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <div class="text-center py-5">
+                            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No analyses yet</h5>
+                            <p class="text-muted">Start your first analysis to see results here</p>
+                            <button class="btn btn-primary" onclick="showNewAnalysis()">Start Analysis</button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Navigation between sections
+function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(section => {
+        section.style.display = 'none';
+    });
+    document.getElementById(sectionId).style.display = 'block';
+    
+    // Update nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+    });
+    document.querySelector(`a[href="#${sectionId}"]`).classList.add('active');
+}
+
+function showNewAnalysis() {
+    showSection('new-analysis');
+}
+
+// Analysis type selection
+function selectAnalysisType(type, button) {
+    // Update button states
+    document.querySelectorAll('.analysis-type-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    button.classList.add('active');
+    
+    // Show corresponding form
+    document.querySelectorAll('.analysis-form').forEach(form => {
+        form.style.display = 'none';
+    });
+    document.getElementById(type + '-form').style.display = 'block';
+}
+
+// File upload handling
+function handleFileSelect(input) {
+    const file = input.files[0];
+    const preview = document.getElementById('file-preview');
+    
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            preview.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <img src="${e.target.result}" alt="Preview" style="max-height: 100px; max-width: 100px;" class="me-3">
+                    <div>
+                        <strong>${file.name}</strong><br>
+                        <small class="text-muted">${(file.size / 1024 / 1024).toFixed(2)} MB</small>
+                    </div>
+                </div>
+            `;
+            preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+// Drag and drop functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadZone = document.querySelector('.upload-zone');
+    if (uploadZone) {
+        uploadZone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.classList.add('dragover');
+        });
+        
+        uploadZone.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+        });
+        
+        uploadZone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                document.getElementById('image-upload').files = files;
+                handleFileSelect(document.getElementById('image-upload'));
+            }
+        });
+    }
+    
+    // Nav link click handlers
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                e.preventDefault();
+                showSection(href.substring(1));
+            }
+        });
+    });
+});
+
+// History filtering
+function filterHistory(type) {
+    // This would typically filter the displayed analyses
+    // For now, just update button states
+    document.querySelectorAll('.btn-group .btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+}
+</script>
+{% endblock %}

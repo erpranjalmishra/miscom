@@ -1,0 +1,339 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Public Analyses - Misinformation Detector{% endblock %}
+
+{% block extra_css %}
+<style>
+    .search-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 30px;
+    }
+    
+    .analysis-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+    }
+    
+    .analysis-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .analysis-card.risk-high { border-left-color: #dc3545; }
+    .analysis-card.risk-medium { border-left-color: #ffc107; }
+    .analysis-card.risk-low { border-left-color: #28a745; }
+    
+    .risk-badge {
+        font-size: 11px;
+        font-weight: bold;
+        padding: 4px 10px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .risk-high { background-color: #dc3545; color: white; }
+    .risk-medium { background-color: #ffc107; color: #212529; }
+    .risk-low { background-color: #28a745; color: white; }
+    
+    .credibility-meter {
+        height: 6px;
+        background-color: #e9ecef;
+        border-radius: 3px;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .credibility-fill {
+        height: 100%;
+        transition: width 0.4s ease;
+        position: relative;
+    }
+    
+    .content-preview {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        border-left: 3px solid #007bff;
+        margin: 15px 0;
+    }
+    
+    .source-link {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .source-link:hover {
+        color: #0056b3;
+        text-decoration: underline;
+    }
+    
+    .fact-check-summary {
+        background-color: #fff3cd;
+        border: 1px solid #ffeaa7;
+        border-radius: 8px;
+        padding: 12px;
+        margin-top: 10px;
+    }
+    
+    .community-badge {
+        background: linear-gradient(45deg, #ff6b6b, #ffa500);
+        color: white;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: bold;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="search-card">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2 class="mb-2">
+                    <i class="fas fa-users me-3"></i>Community Analyses
+                </h2>
+                <p class="mb-0 opacity-75">
+                    Explore misinformation analyses shared by our community. Learn from real-world fact-checking examples.
+                </p>
+            </div>
+            <div class="col-md-4">
+                <form method="get" class="d-flex">
+                    <input type="text" name="search" class="form-control me-2" 
+                           placeholder="Search analyses..." value="{{ search_query }}">
+                    <button type="submit" class="btn btn-light">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Filter Section -->
+        <div class="row mt-3">
+            <div class="col-md-4">
+                <form method="get" id="filterForm">
+                    {% if search_query %}<input type="hidden" name="search" value="{{ search_query }}">{% endif %}
+                    <select name="risk_level" class="form-select" onchange="document.getElementById('filterForm').submit();">
+                        <option value="">All Risk Levels</option>
+                        <option value="HIGH" {% if risk_filter == 'HIGH' %}selected{% endif %}>High Risk</option>
+                        <option value="MEDIUM" {% if risk_filter == 'MEDIUM' %}selected{% endif %}>Medium Risk</option>
+                        <option value="LOW" {% if risk_filter == 'LOW' %}selected{% endif %}>Low Risk</option>
+                    </select>
+                </form>
+            </div>
+            <div class="col-md-4">
+                <a href="{% url 'public_analyses' %}" class="btn btn-outline-light">
+                    <i class="fas fa-times me-1"></i>Clear Filters
+                </a>
+            </div>
+            <div class="col-md-4 text-end">
+                <span class="badge bg-light text-dark">
+                    {{ page_obj.paginator.count }} public analyses
+                </span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Results Section -->
+    {% if page_obj %}
+        <div class="row">
+            {% for analysis in page_obj %}
+            <div class="col-lg-6 mb-4">
+                <div class="analysis-card risk-{{ analysis.risk_level|lower }}">
+                    <!-- Header -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex align-items-center">
+                            <span class="risk-badge risk-{{ analysis.risk_level|lower }} me-2">
+                                {{ analysis.risk_level }}
+                            </span>
+                            <span class="badge bg-secondary me-2">{{ analysis.content_type }}</span>
+                            <span class="community-badge">Community</span>
+                        </div>
+                        <small class="text-muted">
+                            <i class="fas fa-clock me-1"></i>{{ analysis.analysis_date|date:"M d, Y" }}
+                        </small>
+                    </div>
+                    
+                    <!-- Source Link -->
+                    {% if analysis.source_url %}
+                    <div class="mb-3">
+                        <a href="{{ analysis.source_url }}" target="_blank" class="source-link">
+                            <i class="fas fa-external-link-alt me-1"></i>
+                            {{ analysis.source_url|truncatechars:50 }}
+                        </a>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Content Preview -->
+                    <div class="content-preview">
+                        <p class="mb-0">{{ analysis.original_content|truncatechars:150 }}</p>
+                    </div>
+                    
+                    <!-- Credibility Score -->
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <small class="text-muted fw-bold">Credibility Score</small>
+                            <small class="fw-bold">{{ analysis.credibility_score }}%</small>
+                        </div>
+                        <div class="credibility-meter">
+                            <div class="credibility-fill 
+                                {% if analysis.credibility_score >= 80 %}bg-success
+                                {% elif analysis.credibility_score >= 60 %}bg-warning
+                                {% else %}bg-danger{% endif %}"
+                                style="width: {{ analysis.credibility_score }}%">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Summary -->
+                    {% if analysis.fact_check_summary %}
+                    <div class="fact-check-summary">
+                        <small class="text-muted fw-bold">
+                            <i class="fas fa-robot me-1"></i>AI Analysis Summary:
+                        </small>
+                        <p class="mb-0 small">{{ analysis.fact_check_summary|truncatechars:120 }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Misinformation Flags -->
+                    {% if analysis.misinformation_flags %}
+                    <div class="mt-3">
+                        <small class="text-muted fw-bold">Detected Issues:</small>
+                        <div class="mt-1">
+                            {% for flag in analysis.misinformation_flags|slice:":3" %}
+                                <span class="badge bg-warning text-dark me-1 mb-1">
+                                    {{ flag.type|default:"Issue" }}
+                                </span>
+                            {% endfor %}
+                            {% if analysis.misinformation_flags|length > 3 %}
+                                <span class="badge bg-secondary">+{{ analysis.misinformation_flags|length|add:"-3" }} more</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Actions -->
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                        <div class="btn-group" role="group">
+                            <a href="{% url 'analysis_detail' analysis.id %}" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-eye me-1"></i>View Full Analysis
+                            </a>
+                            <a href="{% url 'submit_feedback' analysis.id %}" class="btn btn-outline-secondary btn-sm">
+                                <i class="fas fa-comment me-1"></i>Feedback
+                            </a>
+                        </div>
+                        
+                        <div class="dropdown">
+                            <button class="btn btn-outline-info btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-share-alt me-1"></i>Share
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" onclick="copyToClipboard('{{ request.get_host }}{% url 'analysis_detail' analysis.id %}')">
+                                    <i class="fas fa-copy me-2"></i>Copy Link
+                                </a></li>
+                                <li><a class="dropdown-item" href="{% url 'export_analysis' analysis.id %}?format=pdf">
+                                    <i class="fas fa-download me-2"></i>Export PDF
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Public analyses pagination" class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}{% if risk_filter %}&risk_level={{ risk_filter }}{% endif %}">
+                            <i class="fas fa-angle-double-left"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if risk_filter %}&risk_level={{ risk_filter }}{% endif %}">
+                            <i class="fas fa-angle-left"></i>
+                        </a>
+                    </li>
+                {% endif %}
+                
+                <li class="page-item active">
+                    <span class="page-link">{{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                </li>
+                
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if risk_filter %}&risk_level={{ risk_filter }}{% endif %}">
+                            <i class="fas fa-angle-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if search_query %}&search={{ search_query }}{% endif %}{% if risk_filter %}&risk_level={{ risk_filter }}{% endif %}">
+                            <i class="fas fa-angle-double-right"></i>
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+    {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-users text-muted" style="font-size: 4rem;"></i>
+            <h4 class="text-muted mt-3">No Public Analyses Found</h4>
+            <p class="text-muted">Be the first to share your analysis with the community!</p>
+            <a href="{% url 'analyze' %}" class="btn btn-primary">
+                <i class="fas fa-plus me-1"></i>Analyze Content
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+function copyToClipboard(text) {
+    navigator.clipboard.writeText('https://' + text).then(function() {
+        // Show toast notification
+        const toast = document.createElement('div');
+        toast.className = 'toast-notification';
+        toast.textContent = 'Link copied to clipboard!';
+        toast.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        `;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.remove();
+        }, 3000);
+    });
+}
+</script>
+
+<style>
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+</style>
+{% endblock %}

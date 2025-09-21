@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Analyze Content - Misinformation Detection Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="card-title mb-0">
+                        <i class="bi bi-search"></i> Content Analysis
+                    </h2>
+                    <p class="mb-0">Submit content for comprehensive misinformation analysis</p>
+                </div>
+                
+                <div class="card-body">
+                    {% if user_profile and not user_profile.can_analyze_content %}
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            <strong>Usage Limit Reached:</strong> You have used {{ user_profile.current_api_usage }} of {{ user_profile.api_usage_limit }} monthly analyses.
+                            <a href="mailto:support@misinfodetector.com" class="alert-link">Contact support</a> to increase your limit.
+                        </div>
+                    {% endif %}
+                    
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            {{ form.original_content.label_tag }}
+                            {{ form.original_content }}
+                            {% if form.original_content.help_text %}
+                                <div class="form-text">{{ form.original_content.help_text }}</div>
+                            {% endif %}
+                            {% if form.original_content.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.original_content.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <div class="form-text">
+                                <span id="charCount">0</span>/5000 characters
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                {{ form.content_type.label_tag }}
+                                {{ form.content_type }}
+                                {% if form.content_type.help_text %}
+                                    <div class="form-text">{{ form.content_type.help_text }}</div>
+                                {% endif %}
+                                {% if form.content_type.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.content_type.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6">
+                                {{ form.source_url.label_tag }}
+                                {{ form.source_url }}
+                                {% if form.source_url.help_text %}
+                                    <div class="form-text">{{ form.source_url.help_text }}</div>
+                                {% endif %}
+                                {% if form.source_url.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.source_url.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{% url 'home' %}" class="btn btn-outline-secondary me-md-2">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg" id="analyzeBtn">
+                                <i class="bi bi-search"></i> Analyze Content
+                                <div class="spinner-border spinner-border-sm ms-2 d-none" id="analyzeSpinner"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Analysis Tips -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-lightbulb"></i> Analysis Tips
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>What to Analyze:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-check-circle text-success"></i> News articles and headlines</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Social media posts</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Claims and statements</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Email content</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Best Practices:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-info-circle text-info"></i> Include full context when possible</li>
+                                <li><i class="bi bi-info-circle text-info"></i> Provide source URLs for verification</li>
+                                <li><i class="bi bi-info-circle text-info"></i> Select the appropriate content type</li>
+                                <li><i class="bi bi-info-circle text-info"></i> Review results with critical thinking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const contentTextarea = document.getElementById('{{ form.original_content.id_for_label }}');
+    const charCount = document.getElementById('charCount');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const analyzeSpinner = document.getElementById('analyzeSpinner');
+    const form = document.querySelector('form');
+    
+    // Character counter
+    if (contentTextarea) {
+        contentTextarea.addEventListener('input', function() {
+            charCount.textContent = this.value.length;
+            
+            // Update character count color based on limit
+            if (this.value.length > 4500) {
+                charCount.classList.add('text-warning');
+            } else {
+                charCount.classList.remove('text-warning');
+            }
+            
+            if (this.value.length >= 5000) {
+                charCount.classList.add('text-danger');
+                charCount.classList.remove('text-warning');
+            } else {
+                charCount.classList.remove('text-danger');
+            }
+        });
+        
+        // Initial count
+        charCount.textContent = contentTextarea.value.length;
+    }
+    
+    // Form submission handling
+    form.addEventListener('submit', function(e) {
+        analyzeBtn.disabled = true;
+        analyzeSpinner.classList.remove('d-none');
+        
+        // Re-enable button after a timeout in case of errors
+        setTimeout(function() {
+            analyzeBtn.disabled = false;
+            analyzeSpinner.classList.add('d-none');
+        }, 30000);
+    });
+    
+    // Auto-detect URLs in content
+    if (contentTextarea) {
+        contentTextarea.addEventListener('input', function() {
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            const matches = this.value.match(urlRegex);
+            const sourceUrlField = document.getElementById('{{ form.source_url.id_for_label }}');
+            
+            if (matches && matches.length > 0 && !sourceUrlField.value) {
+                sourceUrlField.value = matches[0];
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

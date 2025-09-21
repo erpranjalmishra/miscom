@@ -1,0 +1,414 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Help & Documentation - Misinformation Detection Platform{% endblock %}
+
+{% block extra_css %}
+<style>
+.help-section {
+    margin-bottom: 2rem;
+}
+.help-card {
+    border-left: 4px solid #007bff;
+    background-color: #f8f9fa;
+}
+.feature-icon {
+    font-size: 2rem;
+    color: #007bff;
+}
+.step-number {
+    background-color: #007bff;
+    color: white;
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Page Header -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 mb-3">Help & Documentation</h1>
+            <p class="lead text-muted">Learn how to use the Misinformation Detection Platform effectively</p>
+        </div>
+    </div>
+
+    <!-- Quick Start Guide -->
+    <div class="help-section">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="h3 mb-4">
+                    <i class="bi bi-rocket-takeoff text-primary"></i> Quick Start Guide
+                </h2>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card help-card h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="step-number me-3">1</div>
+                            <h5 class="card-title mb-0">Submit Content</h5>
+                        </div>
+                        <p class="card-text">
+                            Paste text, upload images, or provide URLs for YouTube videos, 
+                            LinkedIn posts, or Facebook content that you want to analyze.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card help-card h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="step-number me-3">2</div>
+                            <h5 class="card-title mb-0">AI Analysis</h5>
+                        </div>
+                        <p class="card-text">
+                            Our AI system analyzes the content for credibility, bias, 
+                            misinformation flags, and provides fact-checking results.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card help-card h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="step-number me-3">3</div>
+                            <h5 class="card-title mb-0">Review Results</h5>
+                        </div>
+                        <p class="card-text">
+                            Get a detailed report with credibility score, risk level, 
+                            identified issues, and actionable recommendations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card help-card h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="step-number me-3">4</div>
+                            <h5 class="card-title mb-0">Export & Share</h5>
+                        </div>
+                        <p class="card-text">
+                            Export your analysis in multiple formats (PDF, Word, Excel, etc.) 
+                            and share insights with others.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Overview -->
+    <div class="help-section">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="h3 mb-4">
+                    <i class="bi bi-gear text-primary"></i> Platform Features
+                </h2>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-youtube feature-icon mb-3"></i>
+                        <h5 class="card-title">YouTube Analysis</h5>
+                        <p class="card-text">
+                            Analyze YouTube videos by providing the video URL. 
+                            We extract transcripts and metadata for comprehensive analysis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-image feature-icon mb-3"></i>
+                        <h5 class="card-title">Image OCR</h5>
+                        <p class="card-text">
+                            Upload images with text (screenshots, memes, posts) 
+                            and we'll extract and analyze the text content.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-share feature-icon mb-3"></i>
+                        <h5 class="card-title">Social Media</h5>
+                        <p class="card-text">
+                            Analyze LinkedIn and Facebook posts by providing URLs. 
+                            We extract content and metadata for analysis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Understanding Results -->
+    <div class="help-section">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="h3 mb-4">
+                    <i class="bi bi-graph-up text-primary"></i> Understanding Analysis Results
+                </h2>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Credibility Score</h5>
+                <p class="card-text">
+                    A percentage score (0-100%) indicating how credible the content appears to be:
+                </p>
+                <ul>
+                    <li><span class="badge bg-success">70-100%</span> High credibility - Content appears reliable</li>
+                    <li><span class="badge bg-warning">40-69%</span> Medium credibility - Some concerns identified</li>
+                    <li><span class="badge bg-danger">0-39%</span> Low credibility - Significant issues found</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Risk Level</h5>
+                <p class="card-text">
+                    The potential risk of misinformation in the content:
+                </p>
+                <ul>
+                    <li><span class="badge bg-danger">HIGH</span> Likely contains misinformation</li>
+                    <li><span class="badge bg-warning">MEDIUM</span> Some questionable elements</li>
+                    <li><span class="badge bg-success">LOW</span> Appears trustworthy</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Misinformation Flags</h5>
+                <p class="card-text">
+                    Specific issues identified in the content, such as:
+                </p>
+                <ul>
+                    <li>Factual inaccuracies</li>
+                    <li>Misleading claims</li>
+                    <li>Emotional manipulation</li>
+                    <li>Unverified sources</li>
+                    <li>Bias indicators</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Options -->
+    <div class="help-section">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="h3 mb-4">
+                    <i class="bi bi-download text-primary"></i> Export Options
+                </h2>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="bi bi-file-earmark-pdf text-danger"></i> PDF Report
+                        </h6>
+                        <p class="card-text small">
+                            Professional formatted report suitable for printing and sharing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="bi bi-file-earmark-word text-primary"></i> Word Document
+                        </h6>
+                        <p class="card-text small">
+                            Editable document for further customization and collaboration.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="bi bi-file-earmark-excel text-success"></i> Excel Spreadsheet
+                        </h6>
+                        <p class="card-text small">
+                            Structured data format for analysis and data processing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="bi bi-file-earmark-code text-info"></i> JSON Data
+                        </h6>
+                        <p class="card-text small">
+                            Raw structured data for developers and API integration.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="help-section">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="h3 mb-4">
+                    <i class="bi bi-question-circle text-primary"></i> Frequently Asked Questions
+                </h2>
+            </div>
+        </div>
+        
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                        How accurate is the misinformation detection?
+                    </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Our AI system uses advanced natural language processing and fact-checking algorithms. 
+                        While highly accurate, results should be considered as guidance rather than definitive 
+                        truth. Always verify important information through multiple reliable sources.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                        What types of content can I analyze?
+                    </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        You can analyze text content, YouTube videos, social media posts (LinkedIn, Facebook), 
+                        images with text, news articles, and any text-based content you're concerned about.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                        Is my data safe and private?
+                    </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        We take privacy seriously. Your submitted content is processed for analysis only 
+                        and can be marked as private. Public analyses help improve our system but 
+                        personal information is always protected.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                        Can I provide feedback on analysis results?
+                    </button>
+                </h2>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Yes! Your feedback is valuable for improving our system. You can rate the accuracy 
+                        of results and provide comments on each analysis. This helps us continuously 
+                        improve our detection algorithms.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact and Support -->
+    <div class="help-section">
+        <div class="row">
+            <div class="col-12">
+                <div class="card bg-light">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">Need More Help?</h3>
+                        <p class="card-text">
+                            If you have questions not covered here, please don't hesitate to reach out.
+                        </p>
+                        <div class="btn-group" role="group">
+                            <a href="{% url 'analyze' %}" class="btn btn-primary">
+                                <i class="bi bi-plus-circle"></i> Start Analysis
+                            </a>
+                            <a href="{% url 'about' %}" class="btn btn-outline-primary">
+                                <i class="bi bi-info-circle"></i> About Platform
+                            </a>
+                            {% if user.is_authenticated %}
+                                <a href="{% url 'analysis_history' %}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-clock-history"></i> Your History
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
